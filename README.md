@@ -1,37 +1,92 @@
 # Kwaku Woods Photography
 
-The site includes Home, About, Portfolio, Portrait, Birthday, Wedding & Engagement, Graduation, Cultural, Video, Contact and Book Now. It uses vanilla JavaScript, Tailwind CSS 4 and Vite. All eleven pages are rendered to static HTML at build time.
+Portfolio and booking website for [Kwaku Woods Photography](https://www.instagram.com/kwaku.woodsphotography/) in Kumasi, Ghana. Built with vanilla JavaScript, Tailwind CSS 4, and Vite, pre-rendering all eleven pages to static HTML at build time.
 
-## Open on Windows
+## Pages
 
-Extract the entire ZIP and double-click **Open Kwaku Woods.cmd**. It uses Node.js 20 or later and serves the included build on a free local port. Leave the console window open while browsing. Close it to stop the server.
+- **Home** — Hero showcase, featured work, and selected films (`homeFilms`)
+- **About** — Studio story, photographer portraits, and studio FAQs
+- **Portfolio** — Curated overview and featured films
+- **Galleries** — Portrait, Birthday, Wedding & Engagement, Graduation, and Cultural collections
+- **Video** — Full showcase of all nine studio films with poster stills and audio
+- **Contact & Book Now** — Direct links and enquiry forms that prepare WhatsApp messages
 
-You can also run `npm start` to serve the included build on 127.0.0.1 port 4277. The site uses root-relative paths and must be served over HTTP.
+## Getting Started
 
-## Edit and build
+Requires **Node.js 20 or later**.
 
-1. Run `npm ci` in this directory.
-2. Run `npm run dev` for development.
-3. Run `npm run build`, followed by `node scripts/check.mjs`, after editing.
-4. Upload the contents of `dist` to the root of a static website. Use directory index support and serve MP4s with byte ranges.
+```bash
+git clone https://github.com/willzswe/kweku-woods-photography.git
+cd kweku-woods-photography
+npm ci
+```
 
-Edit `src/photographs.js` for gallery order and captions. Edit `src/collections.js` for studio information, covers, the earlier studio series, slide copy and film links. Layouts are in `src/pages.js` and `src/shared.js`. Interactions live in `src/main.js`. The two CSS files in `src` include Tailwind and the studio styling.
+### Commands
 
-## Booking and contact
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server on `127.0.0.1` |
+| `npm run build` | Pre-render all pages into `dist/` |
+| `npm run preview` | Preview the production build with Vite |
+| `npm start` | Serve `dist/` locally on `127.0.0.1:4277` |
+| `node scripts/check.mjs` | Verify the built site after running `npm run build` |
+| `npm run photos` | Generate WebP grid previews in `public/images/previews` |
 
-The forms prepare WhatsApp messages for **+233 55 014 4528**. Confirm the studio uses WhatsApp on this number before a public launch. The visitor reviews and sends the message in WhatsApp. The website stores no enquiries. Dates require confirmation from the studio. Visitors can also call or contact the studio on Instagram. The map link searches for the business and the supplied clinic in Kumasi.
+On Windows, you can also double-click **`Open Kwaku Woods.cmd`** to serve the built site on a free local port and open it in your browser. Close the console window to stop the server.
 
-The full logo in `public/kwaku-woods.svg` and the favicon in `public/monogram.svg` follow the supplied logo screenshot. The lettering is outlined, so it needs no fonts. The decorative overlay and the Sora and Playfair Display typefaces follow the supplied Wizzypro reference. Font licences are in `public/fonts`.
+## Project Structure
 
-## Media
+- `src/pages.js` & `src/shared.js` — Page layouts, navigation, and shared HTML templates
+- `src/collections.js` — Studio info, FAQs, covers, Studio Series, slide copy, and film links
+- `src/photographs.js` — Gallery order and captions
+- `src/main.js` — Client-side interactions and lightbox viewer
+- `src/style.css` & `src/portfolio.css` — Tailwind CSS and custom studio styling
+- `public/images/` — Original JPEGs and generated WebP previews (`public/images/previews/`)
+- `public/films/` — Nine MP4 films with original audio (matching poster stills in `public/images/films/`)
+- `public/fonts/` — Sora and Playfair Display fonts and licences
+- `public/kwaku-woods.svg` & `public/monogram.svg` — Outlined studio logo and favicon
+- `scripts/` — Local server (`serve.mjs`), preview generator (`photos.mjs`), and build check (`check.mjs`)
 
-The supplied collection contains 175 JPEGs from [Kwaku Woods Photography](https://www.instagram.com/kwaku.woodsphotography/). The site keeps the original files in `public/images` and serves smaller WebP files from `public/images/previews` for the grids. The viewer opens the original JPEG. The six photographer portraits appear on About.
+## Managing Media
 
-The five galleries feature 50 portrait, 45 birthday, 42 graduation, 16 wedding and engagement, and 12 cultural photos from this set. Four additional crops serve as previews. Graduation 315 previews 37, graduation 316 and 219 preview 261 at different widths, and wedding 18 previews 52. The older portrait and birthday sittings remain under Studio Series with their original links.
+The collection contains **175 JPEGs** in `public/images` (50 portrait, 45 birthday, 42 graduation, 16 wedding & engagement, and 12 cultural photos, plus 6 photographer portraits on About and 4 preview crops). Grids serve smaller WebP files from `public/images/previews`, while the viewer opens the original JPEG.
 
-To add a new JPEG, put it in its category directory under `public/images` with a new numeric filename, add its number and caption to `src/photographs.js`, then run `npm run photos` and rebuild. To import from another matching six-folder export, run `npm run photos -- "path/to/images"` instead. Import accepts `image-123.jpg` filenames and skips existing originals. A normal build uses the included files and needs no connection to Instagram.
+To add a new photo:
 
-The nine supplied MP4s are in `public/films` with their original audio. Each still in `public/images/films` comes from its matching video. The homepage features Graduation, Wedding Film 1 and Man in Motion in the order set by `homeFilms` in `src/collections.js`. Portfolio features the first three entries in `films`, and the Video page includes all nine. The browser loads a film when a visitor selects it. Confirm publication permissions for the photos, videos, audio and branding before making the site public.
+1. Place the JPEG in its category folder under `public/images` with a new numeric filename.
+2. Add its number and caption to `src/photographs.js`.
+3. Run `npm run photos` and rebuild.
+
+To import from a matching six-folder export, run:
+
+```bash
+npm run photos -- "path/to/images"
+```
+
+The importer accepts `image-123.jpg` filenames and skips existing originals. Normal builds use the included local files and do not require an Instagram connection.
+
+### Films
+
+The nine MP4s live in `public/films` with matching poster stills in `public/images/films`. Videos load only when selected by a visitor.
+
+- **Home** displays `Graduation`, `Wedding Film 1`, and `Man in Motion` (configured via `homeFilms` in `src/collections.js`).
+- **Portfolio** displays the first three entries in `films`.
+- **Video** displays all nine films.
+
+## Booking & Contact
+
+Forms prepare WhatsApp messages for **+233 55 014 4528**. Visitors review and send messages directly in WhatsApp; the website does not store enquiries. All booking dates require confirmation from the studio. Visitors can also call, reach out on Instagram, or open the studio map link for Kumasi.
+
+## Deployment
+
+Run `npm run build` and `node scripts/check.mjs`, then deploy the contents of `dist/` to the root of a static host. The host should support directory indexes (`/about/` → `/about/index.html`) and HTTP byte-range requests for MP4 streaming.
+
+### Pre-launch Checks
+
+- Confirm the studio uses WhatsApp on **+233 55 014 4528**.
+- Confirm publication permissions for all photos, videos, audio, and branding.
+
+## Studio Series
 
 | Feature | Source |
 | --- | --- |
