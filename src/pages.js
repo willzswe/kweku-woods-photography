@@ -40,9 +40,7 @@ const questions = [
   ['How do I reserve a date?', 'Complete the <a href="/book-now/">booking form</a>, then review and send your request in WhatsApp. We’ll check availability and reply with the next steps. Your date is reserved once we confirm your booking.'],
   ['Where is the studio?', `Our studio is in <a href="${studio.map}" ${external}>Tafo Nhyiaeso, Kumasi</a>. For directions on the day of your session, call us on ${phone}.`],
   ['Do you travel outside Kumasi?', 'Yes. We travel for portraits, weddings and cultural celebrations. Please include the town and venue in your enquiry so we can discuss travel arrangements and any additional costs before you book.'],
-  ['How should I prepare for a portrait session?', 'Choose outfits you feel comfortable in and bring any accessories you’d like to feature. For graduation portraits, remember your cap, gown and hood. If you have a particular look in mind, share a few reference photos with us in advance.'],
-  ['What details do you need for wedding coverage?', 'Please share your ceremony and reception venues, the order of events and any family portraits or traditions you’d like us to capture. If your engagement and wedding are on separate dates, include both so we can check availability.'],
-  ['When will I receive my photographs or film?', 'Editing time depends on the number of photographs or the length of your film. If you need the finished work by a specific date, please mention it when you enquire so we can confirm the delivery schedule before you book.']
+  ['Are your sessions affordable?', 'We keep our rates fair and transparent, with options to suit portraits, graduations, birthdays, weddings and cultural events. Share your session type and budget through our <a href="/contact/">enquiry form</a> and we’ll recommend the best package for you.']
 ]
 const faq = `<section id="faq" class="shell section faq"><div class="text-center"><h2>Frequently Asked <em>Questions</em></h2>
   <p>Need help planning your session? <a href="/contact/">Contact the studio</a>.</p></div>
