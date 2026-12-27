@@ -28,7 +28,7 @@ a,button,input,textarea,summary,select {touch-action:manipulation}
 #header.scrolled {box-shadow:0 1px 10px #0002}
 #header.away:not(:focus-within) {top:calc(-1.03 * var(--header))}
 #header .shell {height:100%}
-.brand {width:200px;flex-shrink:0}
+.brand {width:195px;flex-shrink:0}
 .brand img {width:100%;height:auto;filter:brightness(.082)}
 [data-theme=dark] .brand img {filter:none}
 .desktop>ul {gap:clamp(40px,5vw,75px)}
@@ -125,7 +125,7 @@ footer a:hover {text-decoration:underline}
 @media(max-width:900px) {
   :root {--header:90px;--gutter:20px}
   .desktop {display:none}
-  .brand {width:180px}
+  .brand {width:175px}
   #open-menu {width:48px;height:48px;display:grid;place-items:center}
   #theme,#chat {position:static}
   #theme {margin-left:auto;margin-right:8px}
