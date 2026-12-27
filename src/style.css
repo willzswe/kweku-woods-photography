@@ -6,21 +6,24 @@
 
 :root {
   --paper:#fff; --ink:#151515; --soft:#545454; --line:#ddd; --field:#f6f6f6;
-  --accent:#b90808; --header:100px; --gutter:clamp(24px,4.2vw,66px);
+  --accent:#646464; --header:100px; --gutter:clamp(24px,4.2vw,66px);
   scroll-padding-top:var(--header); scroll-behavior:smooth
 }
 :root[data-theme=dark] {
   --paper:#151515; --ink:white; --soft:#ddd; --line:#474747; --field:#242424;
-  color-scheme:dark
+  --accent:#b8b8b8; color-scheme:dark
 }
 body {margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.588 Sora,sans-serif;-webkit-font-smoothing:antialiased}
 body:has(dialog[open]) {overflow:hidden}
 [hidden] {display:none!important}
 button,summary,select {cursor:pointer}
 a,button,input,textarea,summary,select {touch-action:manipulation}
-:focus-visible {outline:2px solid #c74b43;outline-offset:4px}
+:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
 ::-webkit-scrollbar {width:5px;height:5px}
 ::-webkit-scrollbar-thumb {background:var(--accent);border-radius:6px}
+@supports not selector(::-webkit-scrollbar) {
+  :root {scrollbar-color:var(--accent) var(--paper)}
+}
 .shell {width:min(1330px,100% - var(--gutter)*2);margin-inline:auto}
 .skip {position:fixed;z-index:100;top:-80px;left:12px;background:var(--ink);color:var(--paper);padding:13px}
 .skip:focus {top:10px}

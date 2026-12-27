@@ -1,6 +1,6 @@
 import { studio, slides, galleries, films, homeFilms } from './collections.js'
 import { photographer } from './photographs.js'
-import { header, footer, icon, instagram, address, phone, whatsapp } from './shared.js'
+import { header, footer, icon, instagram, address, phone, whatsapp, external } from './shared.js'
 
 const action = (href, label, style='solid') => `<a href="${href}" class="action ${style}">${label}${icon('diagonal',16)}</a>`
 const hero = `<section class="hero relative overflow-hidden" tabindex="0" aria-roledescription="carousel" aria-label="Featured work">
@@ -36,14 +36,16 @@ const portfolioCards = `<div class="collections grid grid-cols-1 sm:grid-cols-2 
   </a>`).join('')}</div>`
 
 const questions = [
-  ['Where is the studio?', `You’ll find us at ${address}. Call ${phone} if you need directions.`],
-  ['How do I book a session?', 'Choose <a href="/book-now/">Book Now</a> to send your preferred date, location and session details to the studio on WhatsApp. Your date is reserved once the studio confirms it.'],
-  ['Can I book a shoot outside Kumasi?', 'Yes, Kwaku Woods is available to travel. Include the town, venue and date in your enquiry so we can discuss the arrangements.'],
-  ['What should I bring to a portrait session?', 'Bring the outfits and accessories you’d like to wear. You can also send reference photos on Instagram before your session.'],
-  ['Where can I see more work?', `Find the latest shoots and behind-the-scenes clips on Instagram at ${instagram}.`]
+  ['How do I request a quote?', 'Use our <a href="/contact/">enquiry form</a> to share your preferred date and location. For portraits, tell us how many people will take part. For events, include the hours of coverage you need and whether you’d like photography, film or both.'],
+  ['How do I reserve a date?', 'Complete the <a href="/book-now/">booking form</a>, then review and send your request in WhatsApp. We’ll check availability and reply with the next steps. Your date is reserved once we confirm your booking.'],
+  ['Where is the studio?', `Our studio is in <a href="${studio.map}" ${external}>Tafo Nhyiaeso, Kumasi</a>. For directions on the day of your session, call us on ${phone}.`],
+  ['Do you travel outside Kumasi?', 'Yes. We travel for portraits, weddings and cultural celebrations. Please include the town and venue in your enquiry so we can discuss travel arrangements and any additional costs before you book.'],
+  ['How should I prepare for a portrait session?', 'Choose outfits you feel comfortable in and bring any accessories you’d like to feature. For graduation portraits, remember your cap, gown and hood. If you have a particular look in mind, share a few reference photos with us in advance.'],
+  ['What details do you need for wedding coverage?', 'Please share your ceremony and reception venues, the order of events and any family portraits or traditions you’d like us to capture. If your engagement and wedding are on separate dates, include both so we can check availability.'],
+  ['When will I receive my photographs or film?', 'Editing time depends on the number of photographs or the length of your film. If you need the finished work by a specific date, please mention it when you enquire so we can confirm the delivery schedule before you book.']
 ]
-const faq = `<section id="faq" class="shell section faq"><div class="text-center"><h2>FAQs</h2>
-  <p>Have another question? <a href="/contact/">Contact Us</a></p></div>
+const faq = `<section id="faq" class="shell section faq"><div class="text-center"><h2>Frequently Asked <em>Questions</em></h2>
+  <p>Need help planning your session? <a href="/contact/">Contact the studio</a>.</p></div>
   <div class="questions">${questions.map(([q,a])=>`<details name="questions"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`
 
 function filmCards(items) {
