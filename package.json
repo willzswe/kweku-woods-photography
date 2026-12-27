@@ -1,0 +1,19 @@
+{
+  "name": "kwaku-woods-photography",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "photos": "node scripts/photos.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "start": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.18",
+    "sharp": "0.34.5",
+    "tailwindcss": "4.1.18",
+    "vite": "6.4.6"
+  }
+}
