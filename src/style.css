@@ -28,9 +28,9 @@ a,button,input,textarea,summary,select {touch-action:manipulation}
 #header.scrolled {box-shadow:0 1px 10px #0002}
 #header.away:not(:focus-within) {top:calc(-1.03 * var(--header))}
 #header .shell {height:100%}
-.brand {gap:10px;line-height:1;text-transform:uppercase;white-space:nowrap}
-.brand span {font-size:1rem;font-weight:750;letter-spacing:-.045em}
-.brand small {display:block;margin-top:5px;font-size:.55rem;font-weight:550;letter-spacing:.37em}
+.brand {width:clamp(210px,19vw,245px)}
+.brand img {width:100%;height:auto;filter:brightness(.082)}
+[data-theme=dark] .brand img {filter:none}
 .desktop>ul {gap:clamp(40px,5vw,75px)}
 .nav-link,.book-link {position:relative;text-transform:uppercase;font-size:.8125rem;line-height:1.3;letter-spacing:1.05px;color:var(--soft);display:flex;align-items:center}
 .nav-link.active,.nav-link:hover,.nav-link[aria-current] {font-weight:500;color:var(--ink)}
@@ -125,6 +125,7 @@ footer a:hover {text-decoration:underline}
 @media(max-width:900px) {
   :root {--header:90px;--gutter:20px}
   .desktop {display:none}
+  .brand {width:min(49vw,200px)}
   #open-menu {width:48px;height:48px;display:grid;place-items:center}
   #theme,#chat {position:static}
   #theme {margin-left:auto;margin-right:8px}
@@ -139,9 +140,6 @@ footer a:hover {text-decoration:underline}
 }
 @media(max-width:767px) {
   :root {--gutter:15px}
-  .brand span {font-size:.875rem}
-  .brand svg {width:40px}
-  .brand small {font-size:.475rem}
   .hero {height:clamp(680px,100svh - var(--header),810px)}
   .hero-copy {width:100%}
   .hero-visual {width:100%;height:100%;mask-image:none}
@@ -162,8 +160,6 @@ footer a:hover {text-decoration:underline}
   .hero h1 {font-size:clamp(2rem,10.25vw,2.5rem)}
 }
 @media(max-width:359px) {
-  #header .brand {gap:6px}
-  #header .brand svg {width:32px}
   #theme,#chat-button {height:36px;width:36px}
   #open-menu {width:40px}
 }

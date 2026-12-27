@@ -12,6 +12,8 @@ for (const route of Object.keys(pages)){
   assert(html.includes('tel:+233550144528')&&html.includes('https://wa.me/233550144528'))
   assert(html.includes('https://www.instagram.com/kwaku.woodsphotography/'))
   const nav=html.match(/<nav class="desktop".*?<\/nav>/s)[0]
+  assert.equal(html.match(/src="\/kwaku-woods\.svg"/g)?.length,2,`Header and mobile menu logo on ${route}`)
+  assert(html.includes('href="/monogram.svg"'),route)
   for(const label of ['Home','About','Portfolio','Contact','Book Now'])assert(nav.includes('>'+label+'<'))
   for(const gallery of galleries)assert(nav.includes(`href="${gallery.href}"`),gallery.href)
   const gallery=galleries.find(g=>g.href===route)

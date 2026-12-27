@@ -18,8 +18,7 @@ export const icons = {
 }
 export const icon = (id, size=24) => `<svg class="icon-${id}" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg>`
 export const brand = `<a class="brand inline-flex items-center" aria-label="Kwaku Woods Photography home" href="/">
-  <svg width="46" height="34" viewBox="0 0 52 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"><path d="M3 4v30M3 11h6m33 0h7v22h-6M11 18c0 18 15 17 15 6 0 11 15 12 15-6"/></svg>
-  <span>Kwaku Woods<small>Photography</small></span></a>`
+  <img src="/kwaku-woods.svg" width="289" height="54" alt="Kwaku Woods Photography"></a>`
 
 const navLinks = [['Home','/'], ['About','/about/'], ['Portfolio','/portfolio/'], ['Contact','/contact/'], ['Book Now','/book-now/']]
 function nav(path, mobile) {

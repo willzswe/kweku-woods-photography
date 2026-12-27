@@ -21,7 +21,7 @@ Edit `src/photographs.js` for gallery order and captions. Edit `src/collections.
 
 The forms prepare WhatsApp messages for **+233 55 014 4528**. Confirm the studio uses WhatsApp on this number before a public launch. The visitor reviews and sends the message in WhatsApp. The website stores no enquiries. Dates require confirmation from the studio. Visitors can also call or contact the studio on Instagram. The map link searches for the business and the supplied clinic in Kumasi.
 
-The KW mark was drawn to resemble the watermark in the photographs. The decorative overlay and the Sora and Playfair Display typefaces follow the supplied Wizzypro reference. Font licences are in `public/fonts`.
+The full logo in `public/kwaku-woods.svg` and the favicon in `public/monogram.svg` follow the supplied logo screenshot. The lettering is outlined, so it needs no fonts. The decorative overlay and the Sora and Playfair Display typefaces follow the supplied Wizzypro reference. Font licences are in `public/fonts`.
 
 ## Media
 
