@@ -147,6 +147,7 @@ footer a:hover {text-decoration:underline}
   .hero-copy {width:100%}
   .hero-visual {width:100%;height:100%;mask-image:none}
   .texture {background:linear-gradient(180deg,#0001,transparent 24%,#0004 40%,#000b 75%,#000a)}
+  .texture:before,.texture:after {content:none}
   .hero-inner {align-items:flex-end;padding-bottom:86px}
   .hero h1 {font-size:clamp(2.3rem,8.8vw,3.1rem);line-height:1.14;margin-bottom:18px}
   .hero p {font-size:1.0625rem;line-height:1.45;max-width:410px;margin-bottom:25px}
