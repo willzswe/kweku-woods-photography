@@ -50,6 +50,7 @@ export function header(path) {
 export const external = 'target="_blank" rel="noopener noreferrer"'
 export const whatsapp = `https://wa.me/${studio.number}`
 export const phone = `<a href="tel:+${studio.number}">${studio.phone}</a>`
+export const email = `<a href="mailto:${studio.email}">${studio.email}</a>`
 export const address = `<a href="${studio.map}" ${external}>${studio.address}</a>`
 export const instagram = `<a href="${studio.instagram}" ${external}>@kwaku.woodsphotography</a>`
 function features(path) {
@@ -64,10 +65,10 @@ function features(path) {
     <a href="${whatsapp}?text=${encodeURIComponent(draft)}" ${external}>Open Chat</a></div>
     <button id="chat-button" class="grid place-items-center" aria-controls="chat-card" aria-label="Open WhatsApp chat" aria-expanded="false">${icon('chat',38)}</button>
   </aside>`
-
 }
+
 export const footer = `<footer><div class="shell grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-    <section><h2>Contact Information</h2>${phone}${address}</section>
+    <section><h2>Contact Information</h2>${phone}${email}${address}</section>
     <section><h2>Portfolio</h2>${galleries.map(g => `<a href="${g.href}">${g.name}</a>`).join('')}</section>
     <section><h2>Studio</h2><a href="/about/">About Us</a><a href="/#faq">FAQs</a><a href="/contact/">Contact Us</a><a href="/book-now/">Book Now</a></section>
     <section><h2>Follow Us</h2><a href="${studio.instagram}" ${external}>${icon('instagram',18)} Instagram</a><a href="${whatsapp}" ${external}>WhatsApp</a></section>

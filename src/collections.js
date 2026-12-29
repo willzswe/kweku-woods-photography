@@ -4,6 +4,7 @@ export const studio = {
   name: "Kwaku Woods Photography",
   phone: "055 014 4528",
   number: "233550144528",
+  email: "nhyirakwaku582@gmail.com",
   instagram: "https://www.instagram.com/kwaku.woodsphotography/",
   address: "Tafo Nhyiaeso Homeopatic Clinic, Kumasi, Ghana",
   map: "https://www.google.com/maps/search/?api=1&query=Kwaku+Woods+Photography+Tafo+Nhyiaeso+Homeopatic+Clinic+Kumasi+Ghana",

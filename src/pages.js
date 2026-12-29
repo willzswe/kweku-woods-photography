@@ -1,7 +1,7 @@
 import { studio, slides, galleries, films, homeFilms } from './collections.js'
 import { photographer } from './photographs.js'
 import { sessionTypes } from './enquiry.js'
-import { header, footer, icon, instagram, address, phone, whatsapp, external } from './shared.js'
+import { header, footer, icon, instagram, address, phone, email, whatsapp, external } from './shared.js'
 
 const action = (href, label, style='solid') => `<a href="${href}" class="action ${style}">${label}${icon('diagonal',16)}</a>`
 const hero = `<section class="hero relative overflow-hidden" tabindex="0" aria-roledescription="carousel" aria-label="Featured work">
@@ -117,7 +117,7 @@ function contact(booking=false) {
   return `<section class="shell inquiry grid">
     <div><p class="studio-label">Kwaku Woods Photography</p>
     <h1>${booking?'Book a <em>Session</em>':'Get in <em>Touch</em>'}</h1>
-    <dl><dt>Call us</dt><dd>${phone}</dd><dt>Visit the studio</dt><dd>${address}</dd><dt>Instagram</dt><dd>${instagram}</dd></dl></div>
+    <dl><dt>Call us</dt><dd>${phone}</dd><dt>Email us</dt><dd>${email}</dd><dt>Visit the studio</dt><dd>${address}</dd><dt>Instagram</dt><dd>${instagram}</dd></dl></div>
     <form action="${whatsapp}" method="get" id="enquiry" class="grid grid-cols-1 sm:grid-cols-2" data-mode="${booking?'booking':'contact'}">
       <label>Your name<input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Full name" required></label>
       <label>Phone number<input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="28" placeholder="Your mobile number" required></label>
@@ -152,7 +152,7 @@ function render(template, path) {
     <meta name="description" content="Kwaku Woods Photography in Kumasi, Ghana. Explore portraits, birthday sessions, graduations, cultural photography, engagements, weddings and films.">
     <meta property="og:title" content="${route==='/'?title:title+' | '+studio.name}">
     <meta property="og:type" content="website"><meta property="og:image" content="/images/${cover}.jpg">
-    <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'LocalBusiness',name:studio.name,telephone:'+'+studio.number,address:{'@type':'PostalAddress',streetAddress:'Tafo Nhyiaeso Homeopatic Clinic',addressLocality:'Kumasi',addressCountry:'GH'},sameAs:[studio.instagram]})}</script>`
+    <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'LocalBusiness',name:studio.name,telephone:'+'+studio.number,email:studio.email,address:{'@type':'PostalAddress',streetAddress:'Tafo Nhyiaeso Homeopatic Clinic',addressLocality:'Kumasi',addressCountry:'GH'},sameAs:[studio.instagram]})}</script>`
   return template.replace('<!--site-meta-->',meta).replace('<!--site-body-->',()=>header(route)+'<main id="content">'+body+'</main>'+footer)
 }
 
