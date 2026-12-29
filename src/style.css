@@ -119,7 +119,10 @@ footer h2 {font-size:1rem;font-weight:600;margin-bottom:15px;padding-bottom:8px;
 footer h2:after {content:'';height:4px;width:50px;border-radius:4px;background:white;position:absolute;bottom:0;left:0}
 footer a {font-size:.875rem;display:flex;align-items:center;gap:9px;width:fit-content;margin-bottom:8px}
 footer a:hover {text-decoration:underline}
-.copyright {border-top:1px solid #333;padding:18px 64px;color:#ccc;font-size:.8125rem}
+.copyright {display:flex;justify-content:center;align-items:center;gap:16px;border-top:1px solid #333;padding:18px 16px;color:#ccc;font-size:.8125rem}
+.copyright span+span {border-left:1px solid #555;padding-left:16px}
+.copyright a {display:inline;margin:0;color:white;font-size:inherit;font-weight:500;text-decoration:underline #888;text-underline-offset:3px}
+.copyright a:hover {text-decoration-color:currentColor}
 @media(max-width:1100px) {
   .desktop>ul {gap:34px}
   .hero-actions {gap:14px}
@@ -156,6 +159,8 @@ footer a:hover {text-decoration:underline}
   .slide-controls {bottom:20px;right:16px}
   footer {margin-top:65px}
   footer .shell {padding-inline:10px}
+  .copyright {flex-direction:column;gap:4px}
+  .copyright span+span {border:0;padding:0}
 }
 @media(max-width:480px) {
   .hero-visual {height:80%;mask-image:linear-gradient(black 80%,transparent)}

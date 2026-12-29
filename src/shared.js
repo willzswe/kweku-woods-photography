@@ -1,4 +1,5 @@
 import { studio, galleries } from './collections.js'
+import { chatMessage } from './enquiry.js'
 
 export const icons = {
   menu:'<path d="M2 5h20M2 12h20M2 19h20"/>',
@@ -38,7 +39,7 @@ export function header(path) {
   return `<a href="#content" class="skip">Skip to content</a>
     <header id="header"><div class="shell flex items-center justify-between">
       ${brand}<nav class="desktop" aria-label="Main navigation"><ul class="flex items-center">${nav(path,false)}</ul></nav>
-      ${features}
+      ${features(path)}
       <button id="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">${icon('menu')}</button>
     </div></header>
     <dialog id="drawer" aria-label="Mobile menu"><div class="flex items-center justify-between">${brand}<button class="close-dialog" aria-label="Close menu">${icon('close')}</button></div>
@@ -51,17 +52,28 @@ export const whatsapp = `https://wa.me/${studio.number}`
 export const phone = `<a href="tel:+${studio.number}">${studio.phone}</a>`
 export const address = `<a href="${studio.map}" ${external}>${studio.address}</a>`
 export const instagram = `<a href="${studio.instagram}" ${external}>@kwaku.woodsphotography</a>`
-const features = `<button id="theme" class="grid place-items-center" aria-label="Switch to dark mode" aria-pressed="false">${icon('sun',30)}${icon('moon',28)}</button>
+function features(path) {
+  const gallery = galleries.find(g=>g.href===path)
+  const draft = gallery?.service === 'Wedding'
+    ? 'Hello Kwaku, I’ve been looking through your wedding and engagement gallery. Could you share your coverage options and rates?'
+    : chatMessage(gallery?.name)
+  return `<button id="theme" class="grid place-items-center" aria-label="Switch to dark mode" aria-pressed="false">${icon('sun',30)}${icon('moon',28)}</button>
   <aside id="chat"><div id="chat-card" role="dialog" aria-label="Contact Kwaku Woods Photography" hidden>
     <div class="flex items-center justify-between"><strong>WhatsApp</strong><button aria-label="Close chat">${icon('close',20)}</button></div>
     <p>Welcome to Kwaku Woods Photography. How can we help with your shoot?</p>
-    <a href="${whatsapp}?text=Hello%20Kwaku%20Woods%2C%20I%27d%20like%20to%20ask%20about%20a%20shoot." ${external}>Open Chat</a></div>
+    <a href="${whatsapp}?text=${encodeURIComponent(draft)}" ${external}>Open Chat</a></div>
     <button id="chat-button" class="grid place-items-center" aria-controls="chat-card" aria-label="Open WhatsApp chat" aria-expanded="false">${icon('chat',38)}</button>
   </aside>`
 
+}
 export const footer = `<footer><div class="shell grid gap-10 md:grid-cols-2 lg:grid-cols-4">
     <section><h2>Contact Information</h2>${phone}${address}</section>
     <section><h2>Portfolio</h2>${galleries.map(g => `<a href="${g.href}">${g.name}</a>`).join('')}</section>
     <section><h2>Studio</h2><a href="/about/">About Us</a><a href="/#faq">FAQs</a><a href="/contact/">Contact Us</a><a href="/book-now/">Book Now</a></section>
     <section><h2>Follow Us</h2><a href="${studio.instagram}" ${external}>${icon('instagram',18)} Instagram</a><a href="${whatsapp}" ${external}>WhatsApp</a></section>
-  </div><div class="copyright text-center">© ${new Date().getFullYear()} Kwaku Woods Photography</div></footer>`
+  </div>
+  <div class="copyright text-center">
+    <span>© ${new Date().getFullYear()} Kwaku Woods Photography</span>
+    <span>Developed by <a href="https://iamwillz.vercel.app/" ${external}>iamwillz</a></span>
+  </div>
+</footer>`

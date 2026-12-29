@@ -1,5 +1,6 @@
 import { studio, slides, galleries, films, homeFilms } from './collections.js'
 import { photographer } from './photographs.js'
+import { sessionTypes } from './enquiry.js'
 import { header, footer, icon, instagram, address, phone, whatsapp, external } from './shared.js'
 
 const action = (href, label, style='solid') => `<a href="${href}" class="action ${style}">${label}${icon('diagonal',16)}</a>`
@@ -121,7 +122,7 @@ function contact(booking=false) {
       <label>Your name<input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Full name" required></label>
       <label>Phone number<input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="28" placeholder="Your mobile number" required></label>
       <label class="full">Session type<select required name="session">
-        <option disabled selected value="">Select a session</option>${['Portrait','Birthday','Wedding','Engagement','Graduation','Cultural','Event','Video','Other'].map(s=>`<option>${s}</option>`).join('')}
+        <option disabled selected value="">Select a session</option>${sessionTypes.map(s=>`<option>${s}</option>`).join('')}
       </select></label>
       ${booking?`<label>Preferred date<input type="date" name="date" required></label>
         <label>Location<input name="location" type="text" maxlength="130" placeholder="Studio or venue" required></label>`:''}

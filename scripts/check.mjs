@@ -3,20 +3,43 @@ import assert from 'node:assert/strict'
 import { pages } from '../src/pages.js'
 import { films, galleries, homeFilms } from '../src/collections.js'
 import { photographer } from '../src/photographs.js'
+import { bookingHint, enquiryMessage, sessionTypes } from '../src/enquiry.js'
 const checks=new Set()
 let photoCount=0
 const booking=await readFile('dist/book-now/index.html','utf8')
+const draftQuestions=new Set()
+const galleryChats=new Set()
+for(const session of sessionTypes){
+  const client={session,name:'Ama Mensah',phone:'+233 24 000 0000'}
+  const shoot={...client,date:'2027-06-12',location:'Kumasi'}
+  const message='We’ll arrive at 2 pm.\nCan we include friends & family?'
+  const draft=enquiryMessage({...shoot,message})
+  assert(booking.includes(`<option>${session}</option>`) && bookingHint(session),session)
+  assert(draft.includes('Saturday, 12 June 2027') && draft.includes(shoot.location),session)
+  assert(draft.includes(message) && draft.endsWith(`${client.name}\n${client.phone}`),session)
+  const contact=enquiryMessage({...client,message})
+  assert(contact.includes(message) && !contact.includes('undefined'),session)
+  const fallback=enquiryMessage({...shoot,message:' '}).split('\n\n')[2]
+  assert(fallback.endsWith('?') && !draft.includes(fallback),session)
+  draftQuestions.add(fallback)
+}
+assert.equal(draftQuestions.size,sessionTypes.length)
 for (const route of Object.keys(pages)){
   const html=await readFile(`dist${route}index.html`,'utf8')
   assert(!/wizzypro|pricing|payments?|instalments|site-body|site-meta|undefined/i.test(html),route)
   assert(html.includes('tel:+233550144528')&&html.includes('https://wa.me/233550144528'))
   assert(html.includes('https://www.instagram.com/kwaku.woodsphotography/'))
+  assert.match(html,/<footer>.*Developed by <a href="https:\/\/iamwillz\.vercel\.app\/"[^>]*>iamwillz<\/a>.*<\/footer>/s,route)
   const nav=html.match(/<nav class="desktop".*?<\/nav>/s)[0]
   assert.equal(html.match(/src="\/kwaku-woods\.svg"/g)?.length,2,`Header and mobile menu logo on ${route}`)
   assert(html.includes('href="/monogram.svg"'),route)
   for(const label of ['Home','About','Portfolio','Contact','Book Now'])assert(nav.includes('>'+label+'<'))
   for(const gallery of galleries)assert(nav.includes(`href="${gallery.href}"`),gallery.href)
   const gallery=galleries.find(g=>g.href===route)
+  const chat=new URL(html.match(/id="chat-card".*?<a href="([^"]+)"/s)[1])
+  assert.equal(chat.origin+chat.pathname,'https://wa.me/233550144528')
+  assert(chat.searchParams.get('text')?.startsWith('Hello Kwaku,'),route)
+  if(gallery)galleryChats.add(chat.searchParams.get('text'))
   const photos=route==='/about/' ? photographer : [...(gallery?.photos||[]),...(gallery?.series||[])]
   const links=[...html.matchAll(/<a href="\/images\/([^"]+)\.jpg"[^>]+data-photo="([^"]+)"/g)]
   assert.deepEqual(links.map(([,file,id])=>[file,id]),photos.map(p=>[p.file,p.shareId]),route)
@@ -43,6 +66,7 @@ for (const route of Object.keys(pages)){
     checks.add('dist'+name+(name.endsWith('/')?'index.html':''))
   }
 }
+assert.equal(galleryChats.size,galleries.length)
 for(const path of checks)assert((await stat(path)).size>0,path)
 for(const folder of await readdir('dist/images/previews')){
   for(const file of await readdir('dist/images/'+folder)){

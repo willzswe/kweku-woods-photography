@@ -1,3 +1,5 @@
+import { bookingHint, enquiryMessage } from './enquiry.js'
+
 const $ = (sel,parent=document) => parent.querySelector(sel)
 const $$ = (sel,parent=document) => [...parent.querySelectorAll(sel)]
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -222,7 +224,12 @@ function initForm(form){
   const chosen=new URLSearchParams(location.search).get('session')
   const service=form.elements.session, date=form.elements.date
   if([...service.options].some(o=>o.value===chosen))service.value=chosen
-  if(date)date.min=new Date().toISOString().slice(0,10)
+  if(date){
+    date.min=new Date().toISOString().slice(0,10)
+    const updateHint=()=>{form.elements.message.placeholder=bookingHint(service.value)}
+    service.addEventListener('change',updateHint)
+    updateHint()
+  }
   const result=$('.result'),copy=$('#copy-enquiry'),text=$('textarea',result)
   form.oninput=e=>{
     e.target.setCustomValidity('')
@@ -237,13 +244,7 @@ function initForm(form){
     if(!/^[+()\d\s.-]+$/.test(fields.phone)||!(/^\d{7,15}$/.test(fields.phone.replace(/\D/g,''))))
       form.elements.phone.setCustomValidity('Enter a valid phone number including your area or country code.')
     if(!form.reportValidity())return
-    const lines=[`Hello Kwaku Woods Photography, I’m ${fields.name}.`, `Phone: ${fields.phone}`]
-    if(date){
-      const day=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(fields.date+'T12:00:00Z'))
-      lines.push(`I’d like to book a session.`, `Session: ${fields.session}`, `Preferred date: ${day}`,`Location: ${fields.location}`)
-    }else lines.push(`Enquiry: ${fields.session}`)
-    if(fields.message)lines.push(fields.message)
-    text.value=lines.join('\n')
+    text.value=enquiryMessage(fields)
     const link=$('a',result)
     const target=new URL(form.action)
     target.searchParams.set('text',text.value)
