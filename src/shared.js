@@ -74,7 +74,7 @@ export const footer = `<footer><div class="shell grid gap-10 md:grid-cols-2 lg:g
     <section><h2>Follow Us</h2><a href="${studio.instagram}" ${external}>${icon('instagram',18)} Instagram</a><a href="${whatsapp}" ${external}>WhatsApp</a></section>
   </div>
   <div class="copyright text-center">
-    <span>© ${new Date().getFullYear()} Kwaku Woods Photography</span>
+    <span>© <span id="year">${new Date().getFullYear()}</span> Kwaku Woods Photography</span>
     <span>Developed by <a href="https://iamwillz.vercel.app/" ${external}>iamwillz</a></span>
   </div>
 </footer>`

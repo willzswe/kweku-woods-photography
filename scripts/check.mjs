@@ -29,6 +29,7 @@ for (const route of Object.keys(pages)){
   assert(!/wizzypro|pricing|payments?|instalments|site-body|site-meta|undefined/i.test(html),route)
   assert(html.includes('tel:+233550144528')&&html.includes('https://wa.me/233550144528'))
   assert(html.includes('https://www.instagram.com/kwaku.woodsphotography/'))
+  assert.match(html,/<footer>.*© <span id="year">\d{4}<\/span> Kwaku Woods Photography.*<\/footer>/s,route)
   assert.match(html,/<footer>.*Developed by <a href="https:\/\/iamwillz\.vercel\.app\/"[^>]*>iamwillz<\/a>.*<\/footer>/s,route)
   const nav=html.match(/<nav class="desktop".*?<\/nav>/s)[0]
   assert.equal(html.match(/src="\/kwaku-woods\.svg"/g)?.length,2,`Header and mobile menu logo on ${route}`)

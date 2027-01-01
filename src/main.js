@@ -260,6 +260,7 @@ function initForm(form){
   }
 }
 
+document.getElementById('year').textContent = new Date().getFullYear()
 initNavigation()
 if($('.hero'))initHero($('.hero'))
 if($('.viewer'))initViewer($('.viewer'))
